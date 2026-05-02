@@ -32,22 +32,21 @@ Email: adityaajhaveri@gmail.com
 npm install
 ```
 
-2. Start the app:
-
-```bash
-npm run dev
-```
-
-3. Optional environment setup:
-
-Copy `.env.example` values into a local `.env` if you want the app to hit a running mock server.
-
-If port `3000` is already used on your machine, use the repo-local mock server on `3001`:
+2. Start the bundled mock server:
 
 ```bash
 npm run mock:server
+```
+
+3. Start the frontend against the local mock server:
+
+```bash
 npm run dev:local
 ```
+
+4. Optional environment setup:
+
+Copy `.env.example` values into a local `.env` if you want to override the default mock-server setup.
 
 Supported environment variables:
 
@@ -116,7 +115,7 @@ The app normalizes these into a `JourneyGraph` so the UI does not need to unders
 
 ### Prefill layer
 
-Prefill source options are composed through the `PrefillSourceProvider` interface in [src/domain/prefill/types.ts](/Users/swooshie/Desktop/User/Aditya/Personal/Learn/journey-builder/src/domain/prefill/types.ts).
+Prefill source options are composed through the `PrefillSourceProvider` interface in `src/domain/prefill/types.ts`.
 
 Current providers:
 
@@ -130,7 +129,7 @@ Within the form feature, mapping-state helpers are separated from the container 
 
 ## Adding A New Source Provider
 
-1. Create a provider in [src/domain/prefill/providers.ts](/Users/swooshie/Desktop/User/Aditya/Personal/Learn/journey-builder/src/domain/prefill/providers.ts) or a neighboring module.
+1. Create a provider in `src/domain/prefill/providers.ts` or a neighboring module.
 2. Implement:
 
 ```ts
@@ -141,7 +140,7 @@ interface PrefillSourceProvider {
 ```
 
 3. Return one or more `PrefillSourceGroup` objects with `items` that describe selectable source values.
-4. Register the provider in the `providers` array in [src/features/forms/FormWorkspace.tsx](/Users/swooshie/Desktop/User/Aditya/Personal/Learn/journey-builder/src/features/forms/FormWorkspace.tsx).
+4. Register the provider in the `providers` array in `src/features/forms/SelectedFormPanel.tsx`.
 
 No modal or field-row UI changes should be required if the provider returns valid groups.
 
