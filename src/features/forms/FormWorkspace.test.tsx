@@ -146,4 +146,55 @@ describe('FormWorkspace', () => {
     expect(screen.getByText(/form b -> email/i)).toBeInTheDocument()
     expect(screen.getByText(/^direct$/i)).toBeInTheDocument()
   })
+
+  it('supports replacing a form-field mapping with a global mapping', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify(actionBlueprintGraphFixture), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }),
+    )
+
+    const user = userEvent.setup()
+
+    render(<FormWorkspace />)
+
+    await screen.findByRole('heading', { name: /journey fixture/i })
+    await user.click(getFormCard('Form D'))
+    await user.click(screen.getByRole('button', { name: /replace email mapping/i }))
+    await user.click(screen.getByRole('button', { name: /client organization name/i }))
+
+    expect(screen.getByText(/^1 mapped$/i)).toBeInTheDocument()
+    expect(screen.getByText(/client organization name/i)).toBeInTheDocument()
+    expect(screen.getByText(/^global$/i)).toBeInTheDocument()
+  })
+
+  it('shows both direct parent groups for a form with multiple prerequisites', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify(actionBlueprintGraphFixture), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }),
+    )
+
+    const user = userEvent.setup()
+
+    render(<FormWorkspace />)
+
+    await screen.findByRole('heading', { name: /journey fixture/i })
+    await user.click(getFormCard('Form F'))
+    await user.click(screen.getByRole('button', { name: /add summary mapping/i }))
+
+    expect(
+      screen.getByRole('heading', { level: 3, name: /^form d$/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 3, name: /^form e$/i }),
+    ).toBeInTheDocument()
+    expect(screen.getAllByText(/direct dependency/i)).toHaveLength(2)
+  })
 })
